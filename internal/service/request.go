@@ -226,7 +226,7 @@ func (s *Service) RejectRequest(id, approverID, comment string) (*model.Request,
 	if err := s.store.CreateRecord(rec); err != nil {
 		return nil, err
 	}
-	s.notify(r.ApplicantID, r.ID, model.NotificationRejected, "您的审批单被驳回："+r.Title)
+	s.notify(r.ApplicantID, r.ID, model.NotificationReminder, "您的审批单被驳回："+r.Title)
 	return r, nil
 }
 
