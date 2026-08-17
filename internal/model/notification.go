@@ -23,6 +23,10 @@ type Notification struct {
 	CreatedAt   time.Time `json:"created_at"`
 }
 
+func (n *Notification) IsTerminal() bool {
+	return n.Type == NotificationApproved || n.Type == NotificationRejected
+}
+
 func (n *Notification) Validate() error {
 	n.RecipientID = strings.TrimSpace(n.RecipientID)
 	n.Message = strings.TrimSpace(n.Message)

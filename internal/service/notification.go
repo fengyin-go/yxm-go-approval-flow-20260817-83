@@ -24,6 +24,10 @@ func (s *Service) notify(recipientID, requestID, typ, message string) {
 	}
 }
 
+func terminalNotificationType(typ string) bool {
+	return typ == model.NotificationApproved || typ == model.NotificationRejected
+}
+
 func (s *Service) ListNotifications(filter model.NotificationFilter, page, size int) ([]*model.Notification, int, error) {
 	all := s.store.ListNotifications()
 	matched := make([]*model.Notification, 0, len(all))
