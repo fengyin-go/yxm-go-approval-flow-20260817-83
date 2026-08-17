@@ -18,7 +18,7 @@ func TestWithdrawCreatesAnAuditRecord(t *testing.T) {
 	}
 	found := false
 	for _, rec := range s.store.ListRecords() {
-		if rec.RequestID == req.ID && rec.Action == "withdraw" {
+		if rec.RequestID == req.ID && rec.Action == model.RecordActionWithdraw {
 			found = true
 		}
 	}

@@ -10,6 +10,7 @@ const (
 	RecordActionApprove  = "approve"
 	RecordActionReject   = "reject"
 	RecordActionTransfer = "transfer"
+	RecordActionWithdraw  = "withdraw"
 )
 
 // Record 审批记录，每次提交/通过/驳回都落一条。
@@ -33,7 +34,7 @@ func (r *Record) Validate() error {
 		r.Action = RecordActionSubmit
 	}
 	if r.Action != RecordActionSubmit && r.Action != RecordActionApprove &&
-		r.Action != RecordActionReject && r.Action != RecordActionTransfer {
+		r.Action != RecordActionReject && r.Action != RecordActionTransfer && r.Action != RecordActionWithdraw {
 		return NewValidationError("action", "审批动作不合法")
 	}
 	return nil

@@ -264,6 +264,9 @@ func (s *Service) WithdrawRequest(id string) (*model.Request, error) {
 	if err := s.store.UpdateRequest(r); err != nil {
 		return nil, err
 	}
+	_ = s.store.CreateRecord(&model.Record{
+		ID: idgen.Hex(), RequestID: r.ID, Action: model.RecordActionWithdraw, CreatedAt: r.UpdatedAt,
+	})
 	s.notify(r.ApplicantID, r.ID, model.NotificationReminder, "审批单已撤回："+r.Title)
 	return r, nil
 }

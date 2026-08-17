@@ -10,6 +10,12 @@ func (s *Service) GetRecord(id string) (*model.Record, error) {
 	return s.store.GetRecord(id)
 }
 
+func isAuditAction(action string) bool {
+	return action == model.RecordActionSubmit || action == model.RecordActionApprove ||
+		action == model.RecordActionReject || action == model.RecordActionTransfer ||
+		action == model.RecordActionWithdraw
+}
+
 func (s *Service) ListRecords(filter model.RecordFilter, page, size int) ([]*model.Record, int, error) {
 	all := s.store.ListRecords()
 	matched := make([]*model.Record, 0, len(all))
