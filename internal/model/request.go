@@ -55,6 +55,22 @@ type Request struct {
 	FinishedAt   *time.Time `json:"finished_at,omitempty"`
 }
 
+func (r *Request) Clone() *Request {
+	if r == nil {
+		return nil
+	}
+	cp := *r
+	if r.Deadline != nil {
+		deadline := *r.Deadline
+		cp.Deadline = &deadline
+	}
+	if r.FinishedAt != nil {
+		finished := *r.FinishedAt
+		cp.FinishedAt = &finished
+	}
+	return &cp
+}
+
 func (r *Request) Validate() error {
 	r.Title = strings.TrimSpace(r.Title)
 	r.Content = strings.TrimSpace(r.Content)

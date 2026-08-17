@@ -18,6 +18,10 @@ type MemoryStore struct {
 	notifications map[string]*model.Notification
 }
 
+func cloneRequest(r *model.Request) *model.Request {
+	return r.Clone()
+}
+
 func NewMemoryStore() *MemoryStore {
 	return &MemoryStore{
 		departments:   make(map[string]*model.Department),

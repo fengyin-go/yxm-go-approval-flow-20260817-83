@@ -18,7 +18,7 @@ func (s *MemoryStore) GetRequest(id string) (*model.Request, error) {
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return r, nil
+	return r.Clone(), nil
 }
 
 func (s *MemoryStore) ListRequests() []*model.Request {
@@ -26,7 +26,7 @@ func (s *MemoryStore) ListRequests() []*model.Request {
 	defer s.mu.RUnlock()
 	list := make([]*model.Request, 0, len(s.requests))
 	for _, r := range s.requests {
-		list = append(list, r)
+		list = append(list, r.Clone())
 	}
 	return list
 }

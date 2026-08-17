@@ -46,7 +46,11 @@ func (s *Service) CreateRequest(input model.Request) (*model.Request, error) {
 }
 
 func (s *Service) GetRequest(id string) (*model.Request, error) {
-	return s.store.GetRequest(id)
+	r, err := s.store.GetRequest(id)
+	if err != nil {
+		return nil, err
+	}
+	return r.Clone(), nil
 }
 
 func (s *Service) ListRequests(filter model.RequestFilter, page, size int) ([]*model.Request, int, error) {
@@ -54,7 +58,7 @@ func (s *Service) ListRequests(filter model.RequestFilter, page, size int) ([]*m
 	matched := make([]*model.Request, 0, len(all))
 	for _, r := range all {
 		if filter.Match(r) {
-			matched = append(matched, r)
+			matched = append(matched, r.Clone())
 		}
 	}
 	sort.Slice(matched, func(i, j int) bool { return matched[i].CreatedAt.After(matched[j].CreatedAt) })
