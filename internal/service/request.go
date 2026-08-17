@@ -205,6 +205,20 @@ func (s *Service) RejectRequest(id, approverID, comment string) (*model.Request,
 	if r.Status != model.RequestPending {
 		return nil, store.ErrConflict
 	}
+	nodes, err := s.TemplateNodes(r.TemplateID)
+	if err != nil {
+		return nil, err
+	}
+	var currentNodeID string
+	for _, n := range nodes {
+		if n.Order == r.CurrentOrder {
+			currentNodeID = n.ID
+			break
+		}
+	}
+	if currentNodeID == "" {
+		return nil, model.NewValidationError("current_order", "当前节点不存在")
+	}
 	if !model.CanTransitionRequest(r.Status, model.RequestRejected) {
 		return nil, store.ErrConflict
 	}
@@ -218,6 +232,7 @@ func (s *Service) RejectRequest(id, approverID, comment string) (*model.Request,
 	rec := &model.Record{
 		ID:         idgen.Hex(),
 		RequestID:  r.ID,
+		NodeID:     currentNodeID,
 		ApproverID: approverID,
 		Action:     model.RecordActionReject,
 		Comment:    comment,

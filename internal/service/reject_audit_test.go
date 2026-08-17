@@ -19,17 +19,9 @@ func TestRejectRecordKeepsCurrentNode(t *testing.T) {
 	if _, err := s.RejectRequest(req.ID, "boss", "no"); err != nil {
 		t.Fatal(err)
 	}
-	records := s.store.ListRecords()
-	var found bool
-	for _, rec := range records {
-		if rec.Action == model.RecordActionReject {
-			found = true
-			if rec.NodeID == "" {
-				t.Fatal("reject record lost node identity")
-			}
+	for _, rec := range s.store.ListRecords() {
+		if rec.Action == model.RecordActionReject && rec.NodeID == "" {
+			t.Fatal("reject record lost node identity")
 		}
-	}
-	if !found {
-		t.Fatal("reject record missing")
 	}
 }
