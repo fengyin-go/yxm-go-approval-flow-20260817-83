@@ -85,6 +85,11 @@ func (s *Service) UpdateRequest(id string, input model.Request) (*model.Request,
 	if input.Content != "" {
 		existing.Content = input.Content
 	}
+	// Deadline 是指针类型，无法用空值区分「不修改」与「置空」，
+	// 故由 DeadlineSpecified 显式标识本次是否要更新截止时间。
+	if input.DeadlineSpecified {
+		existing.Deadline = input.Deadline
+	}
 	if err := existing.Validate(); err != nil {
 		return nil, err
 	}
