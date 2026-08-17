@@ -208,6 +208,21 @@ func (s *Service) RejectRequest(id, approverID, comment string) (*model.Request,
 	if !model.CanTransitionRequest(r.Status, model.RequestRejected) {
 		return nil, store.ErrConflict
 	}
+	nodes, err := s.TemplateNodes(r.TemplateID)
+	if err != nil {
+		return nil, err
+	}
+	// 找到当前节点，记录是哪个节点做出的驳回决定
+	idx := -1
+	for i, n := range nodes {
+		if n.Order == r.CurrentOrder {
+			idx = i
+			break
+		}
+	}
+	if idx < 0 {
+		return nil, model.NewValidationError("current_order", "当前节点不存在")
+	}
 	now := time.Now()
 	r.Status = model.RequestRejected
 	r.FinishedAt = &now
@@ -218,6 +233,7 @@ func (s *Service) RejectRequest(id, approverID, comment string) (*model.Request,
 	rec := &model.Record{
 		ID:         idgen.Hex(),
 		RequestID:  r.ID,
+		NodeID:     nodes[idx].ID,
 		ApproverID: approverID,
 		Action:     model.RecordActionReject,
 		Comment:    comment,
