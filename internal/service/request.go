@@ -85,6 +85,9 @@ func (s *Service) UpdateRequest(id string, input model.Request) (*model.Request,
 	if input.Content != "" {
 		existing.Content = input.Content
 	}
+	if input.DeadlineSpecified {
+		existing.Deadline = input.Deadline
+	}
 	if err := existing.Validate(); err != nil {
 		return nil, err
 	}
