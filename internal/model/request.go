@@ -53,6 +53,7 @@ type Request struct {
 	CreatedAt    time.Time  `json:"created_at"`
 	UpdatedAt    time.Time  `json:"updated_at"`
 	FinishedAt   *time.Time `json:"finished_at,omitempty"`
+	DeadlineSpecified bool `json:"-"`
 }
 
 func (r *Request) Validate() error {

@@ -106,7 +106,14 @@ func (s *Server) updateRequest(w http.ResponseWriter, r *http.Request) {
 		httpx.BadRequest(w, "请求体解析失败: "+err.Error())
 		return
 	}
-	updated, err := s.svc.UpdateRequest(r.PathValue("id"), model.Request{Title: req.Title, Content: req.Content})
+	deadline, err := parseOptionalTime(req.Deadline)
+	if err != nil {
+		httpx.BadRequest(w, "deadline 时间格式非法")
+		return
+	}
+	updated, err := s.svc.UpdateRequest(r.PathValue("id"), model.Request{
+		Title: req.Title, Content: req.Content, Deadline: deadline, DeadlineSpecified: req.Deadline != "",
+	})
 	if err != nil {
 		writeServiceError(w, err)
 		return
